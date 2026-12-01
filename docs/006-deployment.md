@@ -10,6 +10,20 @@
 
 插件配置保存状态目录和机器限制。其余通过面板设置：在来源页设置仓库和账号，在策略中设置允许名单，在执行中设置执行器目录和命令。
 
+```mermaid
+flowchart TB
+  accTitle: 专用 DSH 配置档的部署关系
+  accDescr: 操作人员通过本机 Web 面板管理专用配置档。该配置档使用独立的 GitHub 账号和可选的飞书机器人，保存状态库和工单目录。
+  operator[操作人员浏览器] -->|本机回环地址| panel[Superagent Web 面板]
+  subgraph profile[专用 DeepSeek Harness Web 配置档]
+    panel --> runtime[dsh-superagent 运行时]
+    runtime --> state[状态目录：SQLite、锁、工作目录]
+  end
+  runtime -->|智能体账号的 gh| github[一个 GitHub 仓库]
+  runtime -->|可选：机器人的 lark-cli| feishu[已配置的飞书会话]
+  runtime --> model[DeepSeek Harness 模型提供商]
+```
+
 ### 权限与隔离
 
 扩展包为执行器定义 `dsh-superagent-worker`，为主 Session 定义 `dsh-superagent-router`。两者会显示在 DeepSeek Harness 的预设列表中，仅供 dsh-superagent 使用。请保留配置条目，个人 Session 应选用自己的预设。应用需要它们来创建和恢复 Session。

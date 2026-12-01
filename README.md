@@ -2,6 +2,9 @@
 
 这里收录 DeepSeek Harness 扩展包 dsh-superagent 研究原型的简体中文文档，包括安装指南、项目指南、内置提示词和技能说明。译文对应上游提交 `8c32a9d`。
 
+![对话卡片经由独立工作台连接到通过审查的代码成果](public/images/workflow-cover.webp)
+
+- [图解导读：从一次请求到交付](visual-guide.md)
 - [项目介绍和文档索引](index.md)
 - [安装指南](setup.md)
 - [内置提示词](prompts/index.md)

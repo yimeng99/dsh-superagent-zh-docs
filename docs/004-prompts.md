@@ -43,6 +43,19 @@
 
 ## 组装与优先顺序
 
+```mermaid
+flowchart TB
+  accTitle: 两类 Session 的提示词组装顺序
+  accDescr: 共用指令、角色、团队段落、订阅和回复在前。主 Session 随后读派工和准入，执行器读工单指令。二者都接着读交接和执行环境，主 Session 最后读策略。
+  shared[共用指令 + 当前角色] --> team[三个团队段落]
+  team --> communication[订阅和回复]
+  communication -->|主 Session| routing[派工 → 准入]
+  communication -->|执行器 Session| work[工单执行]
+  routing --> mainEnv[交接 → 执行环境]
+  work --> workerEnv[交接 → 执行环境]
+  mainEnv --> policy[策略]
+```
+
 系统提示词按以下顺序组装。
 
 1. 共用指令与角色。

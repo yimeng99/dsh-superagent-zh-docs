@@ -2,6 +2,16 @@
 
 本文件供协助操作人员配置 dsh-superagent 的智能体使用。如果你是操作人员，请让你的编码智能体阅读并按此执行。
 
+```mermaid
+flowchart LR
+  accTitle: 协作安装的五个步骤
+  accDescr: 智能体先探测环境，逐项提问，提交一份计划并等待确认，再执行、验证和交接。
+  probe[探测环境] --> ask[逐项提问]
+  ask --> plan[提交完整计划]
+  plan -->|操作人员确认| run[安装并保存设置]
+  run --> verify[验证运行并交接]
+```
+
 ## 如何进行安装 {#how-to-run-the-setup}
 
 设置过程遵循 [`docs/000-philosophy.md`](docs/000-philosophy.md)，尽可能少占用操作人员的注意力。

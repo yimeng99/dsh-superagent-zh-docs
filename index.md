@@ -4,10 +4,13 @@ hero:
   name: dsh-superagent
   text: 主动式编码智能体
   tagline: 面向单个 GitHub 仓库的 DeepSeek Harness 研究原型。监听请求，在独立 Session 中执行，并把结果发回原对话。
+  image:
+    src: /images/workflow-cover.webp
+    alt: 对话卡片经由独立工作台连接到通过审查的代码成果
   actions:
     - theme: brand
-      text: 开始阅读
-      link: /docs/000-philosophy
+      text: 看懂一次请求
+      link: /visual-guide
     - theme: alt
       text: 安装指南
       link: /setup
@@ -47,6 +50,8 @@ dsh-superagent 是面向单个 GitHub 仓库的主动式编码智能体，以扩
 它会每次问一个简短问题，一次性展示完整计划，再安装和配置所需的一切。它遵循的是[协作安装指南](setup.md)。
 
 ## 文档
+
+第一次阅读可以先看[图解导读](visual-guide.md)，沿着一条请求走过授权、执行、验收和回复，再进入对应章节。
 
 请按顺序阅读编号文档，每一篇只以之前的篇目为基础。
 

@@ -8,6 +8,8 @@
 
 ```mermaid
 flowchart TB
+  accTitle: 领域引擎、运行时适配层与持久化队列
+  accDescr: 来源插件、工具和管理路由调用 Engine。Engine 通过端口访问存储、策略、来源、研判、执行和发件箱，外部副作用通过持久化队列处理。
   plugins[来源插件] -->|SourceContext| engine
   tools[Session 工具] --> engine
   http[管理路由] --> engine

@@ -8,6 +8,20 @@
 
 实现分四部分：转换事件，定义接收与授权规则，提供回复和上下文，维护轮询循环。下面依次构建这些部分。
 
+```mermaid
+flowchart TB
+  accTitle: 新来源怎样把队列消息接入宿主
+  accDescr: 轮询从当前游标读取消息，经模式校验并转为稳定触发，由宿主按范围处理。涵盖的触发全部存储后才推进游标。
+  cursor[读当前游标] --> pull[调用 hookq 读取一批消息]
+  pull --> schema[逐条校验消息结构]
+  schema -->|有效消息，且非智能体自己发送| trigger[构造带稳定 ID 的触发]
+  schema -->|异常条目| count[计数并继续]
+  trigger --> receive[调用 ctx.receive]
+  receive -->|未在接收范围| filtered[记录已过滤及原因]
+  receive -->|在接收范围| stored[记录触发，由宿主路由]
+  filtered & stored --> next[涵盖的触发均已存储后推进游标]
+```
+
 假定 CLI 提供以下接口。
 
 - `hookq pull --after <n> --json` 从旧到新打印位置 `n` 之后的消息，格式为 `{"me": "<the agent's id on the queue>", "items": […], "next": <position>}`。`me` 是智能体在队列中的 ID。条目字段包含 `id`、`conversation`、`thread`（线程首条消息的 ID，首条消息自身没有这个字段）、`sender`（含 `id` 和 `bot`）、`mentions_me`、`text` 和 `at`，以及 `url`。

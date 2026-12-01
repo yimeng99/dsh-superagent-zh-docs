@@ -6,6 +6,26 @@
 
 ## 触发的两条路径
 
+```mermaid
+flowchart TB
+  accTitle: 订阅送达与发起新工作是两条路径
+  accDescr: 订阅送达提供工单上下文。真人跟进由仍负责的工单执行器判断。没有负责工单的消息进入评估，按准入强度与接单模式处理。
+  trigger[来源收到触发] -->|如有订阅| context[按订阅送到工单，作为上下文]
+  trigger --> owner{有工单负责这条真人跟进？}
+  owner -->|有| worker[执行器处理或交回]
+  worker -->|交回后已无工单负责| gate[进入评估，检查准入]
+  owner -->|没有| gate
+  gate --> explicit[明确请求：主 Session 可直接路由]
+  gate --> inferred[推断候选：按启用规则研判]
+  gate --> filtered[未准入：不进入候选]
+  inferred --> mode{研判允许接单？}
+  mode -->|否| ignored[不接单]
+  mode -->|是，observe| observe[记录原本会接单]
+  mode -->|是，auto| accepted[按匹配规则接单]
+```
+
+订阅送达本身不授予工作权限。`off` 模式不会准入推断候选。对已有工单发出的停止请求，以及交回后有哪些路由选项，见下文。
+
 ### 评估新工作
 
 来源会记录消息是否直接发给智能体。`mention` 表示提及机器人或智能体账号，`direct` 表示私聊。准入会检查发送者以及来源的策略。

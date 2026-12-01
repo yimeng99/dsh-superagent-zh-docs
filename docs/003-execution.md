@@ -20,6 +20,20 @@
 
 `idle` 工单已结束本轮工作，且无待答问题。订阅线程上的触发可以让它继续。
 
+```mermaid
+flowchart TB
+  accTitle: 工单从接单到完成的常见路径
+  accDescr: 有槽位时执行。等待新触发或待人工处理的工单可再次进入执行。就绪工单按拉取请求情况结束或进入待验收。
+  queued[接单，等待执行槽位] --> work[执行中]
+  work -->|本轮结束，仍需等待事件| idle[等待新触发]
+  idle -->|有可送达输入并获得槽位| work
+  work -->|受阻或失败，未收到真人消息| blocked[待人工处理]
+  blocked -->|真人跟进或重试| work
+  work -->|报告 ready，关联 PR 仍需验收| review[待验收]
+  review -->|满足相关 PR 的结束条件| done[工单结束]
+  work -->|报告 ready，且无 PR| done
+```
+
 ## 执行器
 
 每张工单得到一个名为 `worker-<ticket id>` 的执行器 Session，以及用工单短名称命名的目录。目录建在执行根目录下，默认为 `<stateDir>/work`。

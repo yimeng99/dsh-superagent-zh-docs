@@ -27,7 +27,7 @@ const items = (prefix, entries) => entries.map(([text, page]) => ({ text, link: 
 export default defineConfig({
   lang: 'zh-CN',
   title: 'dsh-superagent',
-  description: 'DeepSeek Harness 主动式编码智能体研究原型的简体中文文档',
+  description: 'DeepSeek Harness 主动式编码智能体研究原型的简体中文文档与图解',
   base: process.env.DOCS_BASE || '/',
   srcExclude: ['README.md'],
   lastUpdated: false,
@@ -46,13 +46,18 @@ export default defineConfig({
   themeConfig: {
     siteTitle: 'dsh-superagent 文档',
     nav: [
+      { text: '图解导读', link: '/visual-guide' },
       { text: '安装', link: '/setup' },
       { text: '指南', link: '/docs/000-philosophy', activeMatch: '^/docs/' },
       { text: '提示词', link: '/prompts/', activeMatch: '^/prompts/' },
       { text: '技能', link: '/skills/', activeMatch: '^/skills/' },
     ],
     sidebar: [
-      { text: '开始', items: [{ text: '项目介绍', link: '/' }, { text: '协作安装指南', link: '/setup' }] },
+      { text: '开始', items: [
+        { text: '项目介绍', link: '/' },
+        { text: '图解导读', link: '/visual-guide' },
+        { text: '协作安装指南', link: '/setup' },
+      ] },
       { text: '项目指南', items: items('docs', guide) },
       { text: '内置提示词', collapsed: true, items: [{ text: '提示词索引', link: '/prompts/' }, ...items('prompts', prompts)] },
       { text: '团队提示词', collapsed: true, items: items('prompts/team', [
